@@ -1,0 +1,29 @@
+from django.db import models
+
+
+NATIONALITY_CHOICES = (
+    ('USA', 'United States'),
+    ('FRA', 'France'),
+    ('ITA', 'Italy'),
+    ('IND', 'India'),
+    ('JPN', 'Japan'),
+    ('KOR', 'South Korea'),
+    ('GBR', 'United Kingdom'),
+    ('DEU', 'Germany'),
+    ('ESP', 'Spain'),
+    ('MEX', 'Mexico'),
+)
+
+
+class Actor(models.Model):
+    name = models.CharField(max_length=200)
+    birthday = models.DateField(null=True, blank=True)
+    nationality = models.CharField(
+        max_length=100,
+        choices=NATIONALITY_CHOICES,
+        null=True,
+        blank=True,
+    )
+
+    def __str__(self):
+        return self.name
